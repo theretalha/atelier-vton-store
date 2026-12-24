@@ -1,0 +1,234 @@
+@import "tailwindcss";
+
+/* Values come from src/config/store.config.ts and are set on <html> in layout.tsx. */
+@theme inline {
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-ink-muted: var(--ink-muted);
+  --color-paper: var(--paper);
+  --color-paper-raised: var(--paper-raised);
+  --color-line: var(--line);
+  --color-sage: var(--sage);
+  --color-sage-soft: var(--sage-soft);
+  --color-gold: var(--gold);
+  --color-gold-deep: var(--gold-deep);
+  --color-alert: var(--alert);
+  --font-sans: var(--font-body), ui-sans-serif, system-ui, sans-serif;
+  --font-display: var(--font-headline), "Didot", "Bodoni MT", serif;
+  --ease-drape: cubic-bezier(0.2, 0.7, 0.1, 1);
+}
+
+@layer base {
+  html {
+    background: var(--paper);
+    color: var(--ink);
+    -webkit-text-size-adjust: 100%;
+  }
+  body {
+    font-family: var(--font-sans);
+  }
+  button,
+  summary,
+  label[for],
+  select {
+    cursor: pointer;
+  }
+  button:disabled {
+    cursor: not-allowed;
+  }
+  :focus-visible {
+    outline: 2px solid var(--gold-deep);
+    outline-offset: 3px;
+  }
+  .on-ink :focus-visible {
+    outline-color: var(--gold);
+  }
+  ::selection {
+    background: var(--gold);
+    color: var(--ink);
+  }
+}
+
+@utility btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+  min-height: 2.75rem;
+  padding: 0.5rem 1.125rem;
+  border: 1px solid transparent;
+  border-radius: 2px;
+  font-size: 0.9375rem;
+  font-weight: 550;
+  line-height: 1.2;
+  white-space: nowrap;
+  transition:
+    background-color 0.15s,
+    color 0.15s,
+    border-color 0.15s;
+  &:disabled {
+    opacity: 0.55;
+  }
+}
+
+/* A running stitch: the one ornament in the system, used where a rule would be. */
+@utility stitch-b {
+  background: repeating-linear-gradient(90deg, currentColor 0 7px, transparent 7px 12px) bottom / 100% 1.5px no-repeat;
+}
+
+@utility field {
+  width: 100%;
+  min-height: 2.75rem;
+  padding: 0.5rem 0.75rem;
+  border: 1px solid color-mix(in oklab, var(--ink) 45%, var(--paper));
+  border-radius: 2px;
+  background: var(--paper-raised);
+  font-size: 1rem;
+  &::placeholder {
+    color: var(--ink-muted);
+  }
+  &:user-invalid {
+    border-color: var(--alert);
+    background: color-mix(in oklab, var(--alert) 7%, var(--paper-raised));
+  }
+}
+.field-error {
+  display: none;
+}
+.field:user-invalid + .field-error {
+  display: block;
+}
+
+/* ------------------------------------------------------------------ drawers */
+
+.drawer {
+  position: fixed;
+  inset: 0 0 0 auto;
+  margin: 0;
+  height: 100dvh;
+  max-height: none;
+  max-width: none;
+  width: min(100vw, var(--drawer-width, 28rem));
+  background: var(--paper-raised);
+  color: var(--ink);
+  overflow: hidden;
+}
+.drawer[open] {
+  display: flex;
+  flex-direction: column;
+}
+.drawer:modal {
+  overscroll-behavior: contain;
+}
+.drawer::backdrop {
+  background: rgb(20 19 17 / 0.6);
+  overflow: hidden;
+  overscroll-behavior: contain;
+}
+
+/* Lite opens instantly. Balanced and Ultra slide; blur is a tier capability, not a default. */
+html:not([data-tier="low"]) .drawer {
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.32s;
+  transition-timing-function: var(--ease-drape);
+  transition-behavior: allow-discrete;
+  &[open] {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  &::backdrop {
+    opacity: 0;
+    backdrop-filter: blur(6px);
+    transition-property: opacity, display, overlay;
+    transition-duration: 0.32s;
+    transition-behavior: allow-discrete;
+  }
+  &[open]::backdrop {
+    opacity: 1;
+    @starting-style {
+      opacity: 0;
+    }
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    transform: translateX(3rem);
+    &[open] {
+      transform: none;
+      @starting-style {
+        transform: translateX(3rem);
+      }
+    }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.1s;
+  }
+}
+
+/* ------------------------------------------------------------------- reveals */
+
+/* Hold content back only where Framer Motion is about to animate it in (see Reveal.tsx).
+   The failsafe shows it anyway if that script never arrives. */
+@media (prefers-reduced-motion: no-preference) and (scripting: enabled) {
+  html[data-tier="mid"] .reveal-pending,
+  html[data-tier="high"] .reveal-pending {
+    opacity: 0;
+    animation: reveal-failsafe 0.3s 2.5s forwards;
+  }
+}
+@keyframes reveal-failsafe {
+  to {
+    opacity: 1;
+  }
+}
+
+/* ------------------------------------------------------------------- marquee */
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+}
+html[data-tier="mid"] .marquee-track,
+html[data-tier="high"] .marquee-track {
+  @media (prefers-reduced-motion: no-preference) {
+    animation: marquee 48s linear infinite;
+  }
+}
+.marquee-track[data-paused="true"] {
+  animation-play-state: paused !important;
+}
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+/* ---------------------------------------------------------- ultra: light, tilt */
+
+.spotlight {
+  background: radial-gradient(
+    34rem circle at var(--mx, 70%) var(--my, 35%),
+    color-mix(in oklab, var(--gold) 26%, transparent),
+    transparent 70%
+  );
+}
+.tilt {
+  transform: perspective(900px) rotateX(calc(var(--ty, 0) * -5deg)) rotateY(calc(var(--tx, 0) * 6deg));
+  transition: transform 0.25s var(--ease-drape);
+}
+
+/* -------------------------------------------------------------------- ranges */
+
+.range {
+  width: 100%;
+  height: 1.75rem;
+  accent-color: var(--sage);
+}
+
+@utility scrollbar-none {
+  scrollbar-width: none;
+  &::-webkit-scrollbar {
+    display: none;
+  }
+}

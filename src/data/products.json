@@ -1,0 +1,422 @@
+[
+  {
+    "id": "prd_001",
+    "slug": "margalla-overcoat",
+    "sku": "ATL-OW-001",
+    "name": "Margalla Overcoat",
+    "category": "Outerwear",
+    "price": 38500,
+    "compareAtPrice": 46000,
+    "description": "A double-breasted overcoat cut long enough to cover a kameez. Six horn-look buttons, peak lapels and flap pockets deep enough for a phone and gloves.",
+    "fabric": "80% wool, 20% nylon twill, 620 gsm, fully lined in viscose",
+    "fitNote": "Cut roomy for layering. Take your usual size; size down if you only wear it over a shirt.",
+    "colors": [
+      {
+        "name": "Camel",
+        "hex": "#a67f52",
+        "images": {
+          "model": "/products/margalla-overcoat/camel-model.webp",
+          "garmentFlatLay": "/products/margalla-overcoat/camel-flat.webp",
+          "detail": "/products/margalla-overcoat/camel-detail.webp"
+        }
+      },
+      {
+        "name": "Charcoal",
+        "hex": "#3a3a3d",
+        "images": {
+          "model": "/products/margalla-overcoat/charcoal-model.webp",
+          "garmentFlatLay": "/products/margalla-overcoat/charcoal-flat.webp",
+          "detail": "/products/margalla-overcoat/charcoal-detail.webp"
+        }
+      },
+      {
+        "name": "Olive",
+        "hex": "#5b5d45",
+        "images": {
+          "model": "/products/margalla-overcoat/olive-model.webp",
+          "garmentFlatLay": "/products/margalla-overcoat/olive-flat.webp",
+          "detail": "/products/margalla-overcoat/olive-detail.webp"
+        }
+      }
+    ],
+    "sizes": [
+      {
+        "size": "S",
+        "stock": 4
+      },
+      {
+        "size": "M",
+        "stock": 7
+      },
+      {
+        "size": "L",
+        "stock": 2
+      },
+      {
+        "size": "XL",
+        "stock": 0
+      }
+    ],
+    "images": {
+      "model": "/products/margalla-overcoat/camel-model.webp",
+      "garmentFlatLay": "/products/margalla-overcoat/camel-flat.webp",
+      "detail": "/products/margalla-overcoat/camel-detail.webp"
+    },
+    "tryOnCategory": "upper_body",
+    "overlay": {
+      "widthRatio": 1.763,
+      "topOffset": -0.191
+    },
+    "featuredOrder": "001"
+  },
+  {
+    "id": "prd_002",
+    "slug": "noor-zari-kurta",
+    "sku": "ATL-EL-014",
+    "name": "Noor Zari Kurta",
+    "category": "Eastern Luxury",
+    "price": 18900,
+    "compareAtPrice": null,
+    "description": "A mandarin-collar kurta with a hand-finished zari placket. The same motif runs along the cuffs and hem, small enough for a dinner and formal enough for a nikah.",
+    "fabric": "Raw silk with a cotton-lawn lining, antique gold zari thread",
+    "fitNote": "Straight through the body with side slits from the hip. True to size.",
+    "colors": [
+      {
+        "name": "Ivory",
+        "hex": "#e9e0cd",
+        "images": {
+          "model": "/products/noor-zari-kurta/ivory-model.webp",
+          "garmentFlatLay": "/products/noor-zari-kurta/ivory-flat.webp",
+          "detail": "/products/noor-zari-kurta/ivory-detail.webp"
+        }
+      },
+      {
+        "name": "Bottle Green",
+        "hex": "#234238",
+        "images": {
+          "model": "/products/noor-zari-kurta/bottle-model.webp",
+          "garmentFlatLay": "/products/noor-zari-kurta/bottle-flat.webp",
+          "detail": "/products/noor-zari-kurta/bottle-detail.webp"
+        }
+      },
+      {
+        "name": "Maroon",
+        "hex": "#5d2029",
+        "images": {
+          "model": "/products/noor-zari-kurta/maroon-model.webp",
+          "garmentFlatLay": "/products/noor-zari-kurta/maroon-flat.webp",
+          "detail": "/products/noor-zari-kurta/maroon-detail.webp"
+        }
+      }
+    ],
+    "sizes": [
+      {
+        "size": "S",
+        "stock": 6
+      },
+      {
+        "size": "M",
+        "stock": 9
+      },
+      {
+        "size": "L",
+        "stock": 5
+      },
+      {
+        "size": "XL",
+        "stock": 3
+      }
+    ],
+    "images": {
+      "model": "/products/noor-zari-kurta/ivory-model.webp",
+      "garmentFlatLay": "/products/noor-zari-kurta/ivory-flat.webp",
+      "detail": "/products/noor-zari-kurta/ivory-detail.webp"
+    },
+    "tryOnCategory": "upper_body",
+    "overlay": {
+      "widthRatio": 1.746,
+      "topOffset": -0.229
+    },
+    "featuredOrder": "002"
+  },
+  {
+    "id": "prd_003",
+    "slug": "indus-linen-shirt",
+    "sku": "ATL-SH-007",
+    "name": "Indus Linen Shirt",
+    "category": "Shirts",
+    "price": 7450,
+    "compareAtPrice": 8900,
+    "description": "A camp-collar shirt for June in Lahore. Open weave, one chest pocket, and a curved hem that looks right untucked.",
+    "fabric": "100% washed linen, 165 gsm, corozo buttons",
+    "fitNote": "Boxy with a dropped sleeve. Size down for a closer fit.",
+    "colors": [
+      {
+        "name": "Sage",
+        "hex": "#93a088",
+        "images": {
+          "model": "/products/indus-linen-shirt/sage-model.webp",
+          "garmentFlatLay": "/products/indus-linen-shirt/sage-flat.webp",
+          "detail": "/products/indus-linen-shirt/sage-detail.webp"
+        }
+      },
+      {
+        "name": "Chalk",
+        "hex": "#ece7dc",
+        "images": {
+          "model": "/products/indus-linen-shirt/chalk-model.webp",
+          "garmentFlatLay": "/products/indus-linen-shirt/chalk-flat.webp",
+          "detail": "/products/indus-linen-shirt/chalk-detail.webp"
+        }
+      },
+      {
+        "name": "Indigo",
+        "hex": "#34435e",
+        "images": {
+          "model": "/products/indus-linen-shirt/indigo-model.webp",
+          "garmentFlatLay": "/products/indus-linen-shirt/indigo-flat.webp",
+          "detail": "/products/indus-linen-shirt/indigo-detail.webp"
+        }
+      }
+    ],
+    "sizes": [
+      {
+        "size": "S",
+        "stock": 12
+      },
+      {
+        "size": "M",
+        "stock": 2
+      },
+      {
+        "size": "L",
+        "stock": 14
+      },
+      {
+        "size": "XL",
+        "stock": 8
+      }
+    ],
+    "images": {
+      "model": "/products/indus-linen-shirt/sage-model.webp",
+      "garmentFlatLay": "/products/indus-linen-shirt/sage-flat.webp",
+      "detail": "/products/indus-linen-shirt/sage-detail.webp"
+    },
+    "tryOnCategory": "upper_body",
+    "overlay": {
+      "widthRatio": 1.492,
+      "topOffset": -0.208
+    },
+    "featuredOrder": "003"
+  },
+  {
+    "id": "prd_004",
+    "slug": "saddar-boxy-hoodie",
+    "sku": "ATL-ST-021",
+    "name": "Saddar Boxy Hoodie",
+    "category": "Streetwear",
+    "price": 9800,
+    "compareAtPrice": null,
+    "description": "Heavy loopback fleece with a double-layer hood that holds its shape. Rope drawcords, a kangaroo pocket and ribbing that won't bag out.",
+    "fabric": "100% combed cotton loopback fleece, 480 gsm",
+    "fitNote": "Wide and slightly cropped. Take your usual size for the boxy look.",
+    "colors": [
+      {
+        "name": "Graphite",
+        "hex": "#3b3c3e",
+        "images": {
+          "model": "/products/saddar-boxy-hoodie/graphite-model.webp",
+          "garmentFlatLay": "/products/saddar-boxy-hoodie/graphite-flat.webp",
+          "detail": "/products/saddar-boxy-hoodie/graphite-detail.webp"
+        }
+      },
+      {
+        "name": "Clay",
+        "hex": "#a4613f",
+        "images": {
+          "model": "/products/saddar-boxy-hoodie/clay-model.webp",
+          "garmentFlatLay": "/products/saddar-boxy-hoodie/clay-flat.webp",
+          "detail": "/products/saddar-boxy-hoodie/clay-detail.webp"
+        }
+      },
+      {
+        "name": "Oat",
+        "hex": "#d8cbb2",
+        "images": {
+          "model": "/products/saddar-boxy-hoodie/oat-model.webp",
+          "garmentFlatLay": "/products/saddar-boxy-hoodie/oat-flat.webp",
+          "detail": "/products/saddar-boxy-hoodie/oat-detail.webp"
+        }
+      }
+    ],
+    "sizes": [
+      {
+        "size": "S",
+        "stock": 5
+      },
+      {
+        "size": "M",
+        "stock": 11
+      },
+      {
+        "size": "L",
+        "stock": 9
+      },
+      {
+        "size": "XL",
+        "stock": 1
+      }
+    ],
+    "images": {
+      "model": "/products/saddar-boxy-hoodie/graphite-model.webp",
+      "garmentFlatLay": "/products/saddar-boxy-hoodie/graphite-flat.webp",
+      "detail": "/products/saddar-boxy-hoodie/graphite-detail.webp"
+    },
+    "tryOnCategory": "upper_body",
+    "overlay": {
+      "widthRatio": 1.881,
+      "topOffset": -0.352
+    },
+    "featuredOrder": "004"
+  },
+  {
+    "id": "prd_005",
+    "slug": "mehr-silk-anarkali",
+    "sku": "ATL-EL-018",
+    "name": "Mehr Silk Anarkali",
+    "category": "Eastern Luxury",
+    "price": 32000,
+    "compareAtPrice": 37500,
+    "description": "Twenty kalis fall from a fitted bodice into a full hem. Paisley gota follows the neckline, waist and border, with scattered mukaish across the skirt.",
+    "fabric": "Silk-blend charmeuse, viscose lining, gota and mukaish handwork",
+    "fitNote": "Fitted to the waist, then flared. If you are between sizes, take the larger one.",
+    "colors": [
+      {
+        "name": "Emerald",
+        "hex": "#1f5146",
+        "images": {
+          "model": "/products/mehr-silk-anarkali/emerald-model.webp",
+          "garmentFlatLay": "/products/mehr-silk-anarkali/emerald-flat.webp",
+          "detail": "/products/mehr-silk-anarkali/emerald-detail.webp"
+        }
+      },
+      {
+        "name": "Rosewood",
+        "hex": "#7f3541",
+        "images": {
+          "model": "/products/mehr-silk-anarkali/rosewood-model.webp",
+          "garmentFlatLay": "/products/mehr-silk-anarkali/rosewood-flat.webp",
+          "detail": "/products/mehr-silk-anarkali/rosewood-detail.webp"
+        }
+      },
+      {
+        "name": "Midnight",
+        "hex": "#262c48",
+        "images": {
+          "model": "/products/mehr-silk-anarkali/midnight-model.webp",
+          "garmentFlatLay": "/products/mehr-silk-anarkali/midnight-flat.webp",
+          "detail": "/products/mehr-silk-anarkali/midnight-detail.webp"
+        }
+      }
+    ],
+    "sizes": [
+      {
+        "size": "XS",
+        "stock": 2
+      },
+      {
+        "size": "S",
+        "stock": 4
+      },
+      {
+        "size": "M",
+        "stock": 6
+      },
+      {
+        "size": "L",
+        "stock": 0
+      }
+    ],
+    "images": {
+      "model": "/products/mehr-silk-anarkali/emerald-model.webp",
+      "garmentFlatLay": "/products/mehr-silk-anarkali/emerald-flat.webp",
+      "detail": "/products/mehr-silk-anarkali/emerald-detail.webp"
+    },
+    "tryOnCategory": "dresses",
+    "overlay": {
+      "widthRatio": 2.195,
+      "topOffset": -0.148
+    },
+    "featuredOrder": "005"
+  },
+  {
+    "id": "prd_006",
+    "slug": "kharadar-cargo-trouser",
+    "sku": "ATL-ST-033",
+    "name": "Kharadar Cargo Trouser",
+    "category": "Streetwear",
+    "price": 11200,
+    "compareAtPrice": null,
+    "description": "A wide-leg cargo with bellows pockets set back on the thigh so they lie flat. Brass shank button and a hem cut to break over trainers.",
+    "fabric": "98% cotton, 2% elastane ripstop twill, 310 gsm",
+    "fitNote": "Mid-rise and wide from hip to hem. Sizes are waist in inches.",
+    "colors": [
+      {
+        "name": "Moss",
+        "hex": "#5f6247",
+        "images": {
+          "model": "/products/kharadar-cargo-trouser/moss-model.webp",
+          "garmentFlatLay": "/products/kharadar-cargo-trouser/moss-flat.webp",
+          "detail": "/products/kharadar-cargo-trouser/moss-detail.webp"
+        }
+      },
+      {
+        "name": "Sand",
+        "hex": "#c0a983",
+        "images": {
+          "model": "/products/kharadar-cargo-trouser/sand-model.webp",
+          "garmentFlatLay": "/products/kharadar-cargo-trouser/sand-flat.webp",
+          "detail": "/products/kharadar-cargo-trouser/sand-detail.webp"
+        }
+      },
+      {
+        "name": "Ink",
+        "hex": "#2d2e33",
+        "images": {
+          "model": "/products/kharadar-cargo-trouser/ink-model.webp",
+          "garmentFlatLay": "/products/kharadar-cargo-trouser/ink-flat.webp",
+          "detail": "/products/kharadar-cargo-trouser/ink-detail.webp"
+        }
+      }
+    ],
+    "sizes": [
+      {
+        "size": "30",
+        "stock": 3
+      },
+      {
+        "size": "32",
+        "stock": 8
+      },
+      {
+        "size": "34",
+        "stock": 6
+      },
+      {
+        "size": "36",
+        "stock": 2
+      }
+    ],
+    "images": {
+      "model": "/products/kharadar-cargo-trouser/moss-model.webp",
+      "garmentFlatLay": "/products/kharadar-cargo-trouser/moss-flat.webp",
+      "detail": "/products/kharadar-cargo-trouser/moss-detail.webp"
+    },
+    "tryOnCategory": "lower_body",
+    "overlay": {
+      "widthRatio": 1.136,
+      "topOffset": 1.119
+    },
+    "featuredOrder": "006"
+  }
+]
