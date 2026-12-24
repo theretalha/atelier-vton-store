@@ -102,14 +102,17 @@ def recolor(image: Image.Image, cloth: np.ndarray, target_hex: str, item: Item, 
     lab = to_lab(rgba[..., :3])
     solid = cloth > 0.6
     base = np.median(lab[solid], axis=0)
+    # Folds drag the median down. Aim the target at lit cloth, so dark colourways stay dark.
+    base[0] = np.percentile(lab[solid][:, 0], 65)
 
     # Shadows and highlights shift lightness far more than hue, so weigh lightness lightly.
     d = np.sqrt((0.3 * (lab[..., 0] - base[0])) ** 2 + (lab[..., 1] - base[1]) ** 2 + (lab[..., 2] - base[2]) ** 2)
     weight = np.clip((item.spread - d) / (item.spread * 0.35), 0, 1)
     if item.by_hue:
-        along = (lab[..., 1:] @ base[1:]) / float(base[1:] @ base[1:])
-        shadow = np.clip((24 - lab[..., 0]) / 8, 0, 1)
-        weight = np.maximum(np.clip((along - 0.2) / 0.2, 0, 1), shadow)
+        turn = np.degrees(np.arctan2(lab[..., 2], lab[..., 1]) - np.arctan2(base[2], base[1]))
+        turn = np.abs((turn + 180) % 360 - 180)
+        shadow = np.clip((16 - lab[..., 0]) / 6, 0, 1) * np.clip((9 - np.hypot(lab[..., 1], lab[..., 2])) / 3, 0, 1)
+        weight = np.maximum(np.clip((58 - turn) / 14, 0, 1), shadow)
     if boxes and item.trim:
         h, w = cloth.shape
         plain = np.ones_like(cloth, bool)
@@ -121,13 +124,13 @@ def recolor(image: Image.Image, cloth: np.ndarray, target_hex: str, item: Item, 
 
     target = to_lab(np.array([[int(target_hex[i : i + 2], 16) for i in (1, 3, 5)]], np.uint8))[0]
     # Dark cloth shows less contrast than light cloth, and the reverse.
-    contrast = float(np.clip((target[0] + 25) / (base[0] + 25), 0.5, 1.35))
+    contrast = float(np.clip((target[0] + 25) / (base[0] + 25), 0.5, 1.0))
     # Leave headroom, or the lit side of pale cloth blows out to flat white.
     lift = float(np.percentile(lab[solid][:, 0], 97) - base[0])
     contrast = min(contrast, max(97 - float(target[0]), 3) / max(lift, 1))
     out = lab.copy()
     out[..., 0] = np.clip(target[0] + (lab[..., 0] - base[0]) * contrast, 0, 100)
-    out[..., 1:] = target[1:] + (lab[..., 1:] - base[1:]) * 0.45
+    out[..., 1:] = target[1:] + (lab[..., 1:] - base[1:]) * 0.25
     mixed = lab + (out - lab) * weight[..., None]
     return Image.fromarray(np.dstack([to_rgb(mixed), rgba[..., 3]]), "RGBA")
 

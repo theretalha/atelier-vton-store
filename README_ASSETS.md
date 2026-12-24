@@ -56,6 +56,8 @@ Open `raw-garments/manifest.json`. It lists each image path and the main colours
 
 `model` (worn) and `detail` (close-up) are normal photos. Save them as WebP in the same folder.
 
+Optional: add `tryOn`, a copy of the flat image with the back of the collar erased, same size. The shopper's neck then shows through and the preview looks more natural. Without it, the studio uses the flat image.
+
 ## 5. Check the fit
 
 Open the product in the try-on studio. If it sits too big or too high, change `overlay` in `products.json`:
@@ -68,3 +70,7 @@ Open the product in the try-on studio. If it sits too big or too high, change `o
 - Part of the garment is missing: retake it on a wall with more contrast.
 - A hanger is still showing: crop it out of the photo first.
 - "No garment found": the garment and background are too similar.
+
+## About the demo photos
+
+The photos that ship with the store are AI-generated; none of the people exist. Replace them with photos of your real stock before you sell, so shoppers see what they will receive.

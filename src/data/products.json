@@ -7,16 +7,17 @@
     "category": "Outerwear",
     "price": 38500,
     "compareAtPrice": 46000,
-    "description": "A double-breasted overcoat cut long enough to cover a kameez. Six horn-look buttons, peak lapels and flap pockets deep enough for a phone and gloves.",
+    "description": "A double-breasted overcoat cut long enough to cover a kameez. Six dark horn-look buttons, wide notch lapels and slanted pockets deep enough for a phone and gloves.",
     "fabric": "80% wool, 20% nylon twill, 620 gsm, fully lined in viscose",
     "fitNote": "Cut roomy for layering. Take your usual size; size down if you only wear it over a shirt.",
     "colors": [
       {
         "name": "Camel",
-        "hex": "#a67f52",
+        "hex": "#ab8261",
         "images": {
           "model": "/products/margalla-overcoat/camel-model.webp",
           "garmentFlatLay": "/products/margalla-overcoat/camel-flat.webp",
+          "tryOn": "/products/margalla-overcoat/camel-tryon.webp",
           "detail": "/products/margalla-overcoat/camel-detail.webp"
         }
       },
@@ -26,6 +27,7 @@
         "images": {
           "model": "/products/margalla-overcoat/charcoal-model.webp",
           "garmentFlatLay": "/products/margalla-overcoat/charcoal-flat.webp",
+          "tryOn": "/products/margalla-overcoat/charcoal-tryon.webp",
           "detail": "/products/margalla-overcoat/charcoal-detail.webp"
         }
       },
@@ -35,6 +37,7 @@
         "images": {
           "model": "/products/margalla-overcoat/olive-model.webp",
           "garmentFlatLay": "/products/margalla-overcoat/olive-flat.webp",
+          "tryOn": "/products/margalla-overcoat/olive-tryon.webp",
           "detail": "/products/margalla-overcoat/olive-detail.webp"
         }
       }
@@ -60,12 +63,13 @@
     "images": {
       "model": "/products/margalla-overcoat/camel-model.webp",
       "garmentFlatLay": "/products/margalla-overcoat/camel-flat.webp",
+      "tryOn": "/products/margalla-overcoat/camel-tryon.webp",
       "detail": "/products/margalla-overcoat/camel-detail.webp"
     },
     "tryOnCategory": "upper_body",
     "overlay": {
-      "widthRatio": 1.763,
-      "topOffset": -0.191
+      "widthRatio": 1.73,
+      "topOffset": -0.205
     },
     "featuredOrder": "001"
   },
@@ -77,16 +81,17 @@
     "category": "Eastern Luxury",
     "price": 18900,
     "compareAtPrice": null,
-    "description": "A mandarin-collar kurta with a hand-finished zari placket. The same motif runs along the cuffs and hem, small enough for a dinner and formal enough for a nikah.",
+    "description": "A mandarin-collar kurta edged in antique gold zari. The same trim runs along the collar, placket and cuffs, quiet enough for a dinner and formal enough for a nikah.",
     "fabric": "Raw silk with a cotton-lawn lining, antique gold zari thread",
     "fitNote": "Straight through the body with side slits from the hip. True to size.",
     "colors": [
       {
         "name": "Ivory",
-        "hex": "#e9e0cd",
+        "hex": "#e6dfd0",
         "images": {
           "model": "/products/noor-zari-kurta/ivory-model.webp",
           "garmentFlatLay": "/products/noor-zari-kurta/ivory-flat.webp",
+          "tryOn": "/products/noor-zari-kurta/ivory-tryon.webp",
           "detail": "/products/noor-zari-kurta/ivory-detail.webp"
         }
       },
@@ -96,6 +101,7 @@
         "images": {
           "model": "/products/noor-zari-kurta/bottle-model.webp",
           "garmentFlatLay": "/products/noor-zari-kurta/bottle-flat.webp",
+          "tryOn": "/products/noor-zari-kurta/bottle-tryon.webp",
           "detail": "/products/noor-zari-kurta/bottle-detail.webp"
         }
       },
@@ -105,6 +111,7 @@
         "images": {
           "model": "/products/noor-zari-kurta/maroon-model.webp",
           "garmentFlatLay": "/products/noor-zari-kurta/maroon-flat.webp",
+          "tryOn": "/products/noor-zari-kurta/maroon-tryon.webp",
           "detail": "/products/noor-zari-kurta/maroon-detail.webp"
         }
       }
@@ -130,12 +137,13 @@
     "images": {
       "model": "/products/noor-zari-kurta/ivory-model.webp",
       "garmentFlatLay": "/products/noor-zari-kurta/ivory-flat.webp",
+      "tryOn": "/products/noor-zari-kurta/ivory-tryon.webp",
       "detail": "/products/noor-zari-kurta/ivory-detail.webp"
     },
     "tryOnCategory": "upper_body",
     "overlay": {
-      "widthRatio": 1.746,
-      "topOffset": -0.229
+      "widthRatio": 1.65,
+      "topOffset": -0.23
     },
     "featuredOrder": "002"
   },
@@ -147,25 +155,27 @@
     "category": "Shirts",
     "price": 7450,
     "compareAtPrice": 8900,
-    "description": "A camp-collar shirt for June in Lahore. Open weave, one chest pocket, and a curved hem that looks right untucked.",
+    "description": "A short-sleeve linen shirt for June in Lahore. Open weave, one chest pocket, and a curved hem that looks right untucked.",
     "fabric": "100% washed linen, 165 gsm, corozo buttons",
     "fitNote": "Boxy with a dropped sleeve. Size down for a closer fit.",
     "colors": [
       {
         "name": "Sage",
-        "hex": "#93a088",
+        "hex": "#859689",
         "images": {
           "model": "/products/indus-linen-shirt/sage-model.webp",
           "garmentFlatLay": "/products/indus-linen-shirt/sage-flat.webp",
+          "tryOn": "/products/indus-linen-shirt/sage-tryon.webp",
           "detail": "/products/indus-linen-shirt/sage-detail.webp"
         }
       },
       {
         "name": "Chalk",
-        "hex": "#ece7dc",
+        "hex": "#e4dfd3",
         "images": {
           "model": "/products/indus-linen-shirt/chalk-model.webp",
           "garmentFlatLay": "/products/indus-linen-shirt/chalk-flat.webp",
+          "tryOn": "/products/indus-linen-shirt/chalk-tryon.webp",
           "detail": "/products/indus-linen-shirt/chalk-detail.webp"
         }
       },
@@ -175,6 +185,7 @@
         "images": {
           "model": "/products/indus-linen-shirt/indigo-model.webp",
           "garmentFlatLay": "/products/indus-linen-shirt/indigo-flat.webp",
+          "tryOn": "/products/indus-linen-shirt/indigo-tryon.webp",
           "detail": "/products/indus-linen-shirt/indigo-detail.webp"
         }
       }
@@ -200,12 +211,13 @@
     "images": {
       "model": "/products/indus-linen-shirt/sage-model.webp",
       "garmentFlatLay": "/products/indus-linen-shirt/sage-flat.webp",
+      "tryOn": "/products/indus-linen-shirt/sage-tryon.webp",
       "detail": "/products/indus-linen-shirt/sage-detail.webp"
     },
     "tryOnCategory": "upper_body",
     "overlay": {
-      "widthRatio": 1.492,
-      "topOffset": -0.208
+      "widthRatio": 1.58,
+      "topOffset": -0.215
     },
     "featuredOrder": "003"
   },
@@ -222,12 +234,13 @@
     "fitNote": "Wide and slightly cropped. Take your usual size for the boxy look.",
     "colors": [
       {
-        "name": "Graphite",
-        "hex": "#3b3c3e",
+        "name": "Grey Marl",
+        "hex": "#9c9c9b",
         "images": {
-          "model": "/products/saddar-boxy-hoodie/graphite-model.webp",
-          "garmentFlatLay": "/products/saddar-boxy-hoodie/graphite-flat.webp",
-          "detail": "/products/saddar-boxy-hoodie/graphite-detail.webp"
+          "model": "/products/saddar-boxy-hoodie/marl-model.webp",
+          "garmentFlatLay": "/products/saddar-boxy-hoodie/marl-flat.webp",
+          "tryOn": "/products/saddar-boxy-hoodie/marl-tryon.webp",
+          "detail": "/products/saddar-boxy-hoodie/marl-detail.webp"
         }
       },
       {
@@ -236,6 +249,7 @@
         "images": {
           "model": "/products/saddar-boxy-hoodie/clay-model.webp",
           "garmentFlatLay": "/products/saddar-boxy-hoodie/clay-flat.webp",
+          "tryOn": "/products/saddar-boxy-hoodie/clay-tryon.webp",
           "detail": "/products/saddar-boxy-hoodie/clay-detail.webp"
         }
       },
@@ -245,6 +259,7 @@
         "images": {
           "model": "/products/saddar-boxy-hoodie/oat-model.webp",
           "garmentFlatLay": "/products/saddar-boxy-hoodie/oat-flat.webp",
+          "tryOn": "/products/saddar-boxy-hoodie/oat-tryon.webp",
           "detail": "/products/saddar-boxy-hoodie/oat-detail.webp"
         }
       }
@@ -268,14 +283,15 @@
       }
     ],
     "images": {
-      "model": "/products/saddar-boxy-hoodie/graphite-model.webp",
-      "garmentFlatLay": "/products/saddar-boxy-hoodie/graphite-flat.webp",
-      "detail": "/products/saddar-boxy-hoodie/graphite-detail.webp"
+      "model": "/products/saddar-boxy-hoodie/marl-model.webp",
+      "garmentFlatLay": "/products/saddar-boxy-hoodie/marl-flat.webp",
+      "tryOn": "/products/saddar-boxy-hoodie/marl-tryon.webp",
+      "detail": "/products/saddar-boxy-hoodie/marl-detail.webp"
     },
     "tryOnCategory": "upper_body",
     "overlay": {
-      "widthRatio": 1.881,
-      "topOffset": -0.352
+      "widthRatio": 1.65,
+      "topOffset": -0.34
     },
     "featuredOrder": "004"
   },
@@ -287,16 +303,17 @@
     "category": "Eastern Luxury",
     "price": 32000,
     "compareAtPrice": 37500,
-    "description": "Twenty kalis fall from a fitted bodice into a full hem. Paisley gota follows the neckline, waist and border, with scattered mukaish across the skirt.",
-    "fabric": "Silk-blend charmeuse, viscose lining, gota and mukaish handwork",
+    "description": "A fitted bodice that opens into a full, swinging skirt. Gold gota trims the wide round neckline, the cuffs and the hem, and the silk is left plain in between.",
+    "fabric": "Silk-blend charmeuse, viscose lining, woven gota trim",
     "fitNote": "Fitted to the waist, then flared. If you are between sizes, take the larger one.",
     "colors": [
       {
         "name": "Emerald",
-        "hex": "#1f5146",
+        "hex": "#19594c",
         "images": {
           "model": "/products/mehr-silk-anarkali/emerald-model.webp",
           "garmentFlatLay": "/products/mehr-silk-anarkali/emerald-flat.webp",
+          "tryOn": "/products/mehr-silk-anarkali/emerald-tryon.webp",
           "detail": "/products/mehr-silk-anarkali/emerald-detail.webp"
         }
       },
@@ -306,6 +323,7 @@
         "images": {
           "model": "/products/mehr-silk-anarkali/rosewood-model.webp",
           "garmentFlatLay": "/products/mehr-silk-anarkali/rosewood-flat.webp",
+          "tryOn": "/products/mehr-silk-anarkali/rosewood-tryon.webp",
           "detail": "/products/mehr-silk-anarkali/rosewood-detail.webp"
         }
       },
@@ -315,6 +333,7 @@
         "images": {
           "model": "/products/mehr-silk-anarkali/midnight-model.webp",
           "garmentFlatLay": "/products/mehr-silk-anarkali/midnight-flat.webp",
+          "tryOn": "/products/mehr-silk-anarkali/midnight-tryon.webp",
           "detail": "/products/mehr-silk-anarkali/midnight-detail.webp"
         }
       }
@@ -340,12 +359,13 @@
     "images": {
       "model": "/products/mehr-silk-anarkali/emerald-model.webp",
       "garmentFlatLay": "/products/mehr-silk-anarkali/emerald-flat.webp",
+      "tryOn": "/products/mehr-silk-anarkali/emerald-tryon.webp",
       "detail": "/products/mehr-silk-anarkali/emerald-detail.webp"
     },
     "tryOnCategory": "dresses",
     "overlay": {
-      "widthRatio": 2.195,
-      "topOffset": -0.148
+      "widthRatio": 1.56,
+      "topOffset": -0.1
     },
     "featuredOrder": "005"
   },
@@ -357,25 +377,27 @@
     "category": "Streetwear",
     "price": 11200,
     "compareAtPrice": null,
-    "description": "A wide-leg cargo with bellows pockets set back on the thigh so they lie flat. Brass shank button and a hem cut to break over trainers.",
+    "description": "A wide-leg cargo with flap pockets set back on the thigh so they lie flat. Shank button at the waist and a hem cut to break over trainers.",
     "fabric": "98% cotton, 2% elastane ripstop twill, 310 gsm",
     "fitNote": "Mid-rise and wide from hip to hem. Sizes are waist in inches.",
     "colors": [
       {
         "name": "Moss",
-        "hex": "#5f6247",
+        "hex": "#576553",
         "images": {
           "model": "/products/kharadar-cargo-trouser/moss-model.webp",
           "garmentFlatLay": "/products/kharadar-cargo-trouser/moss-flat.webp",
+          "tryOn": "/products/kharadar-cargo-trouser/moss-tryon.webp",
           "detail": "/products/kharadar-cargo-trouser/moss-detail.webp"
         }
       },
       {
         "name": "Sand",
-        "hex": "#c0a983",
+        "hex": "#b9a27c",
         "images": {
           "model": "/products/kharadar-cargo-trouser/sand-model.webp",
           "garmentFlatLay": "/products/kharadar-cargo-trouser/sand-flat.webp",
+          "tryOn": "/products/kharadar-cargo-trouser/sand-tryon.webp",
           "detail": "/products/kharadar-cargo-trouser/sand-detail.webp"
         }
       },
@@ -385,6 +407,7 @@
         "images": {
           "model": "/products/kharadar-cargo-trouser/ink-model.webp",
           "garmentFlatLay": "/products/kharadar-cargo-trouser/ink-flat.webp",
+          "tryOn": "/products/kharadar-cargo-trouser/ink-tryon.webp",
           "detail": "/products/kharadar-cargo-trouser/ink-detail.webp"
         }
       }
@@ -410,12 +433,13 @@
     "images": {
       "model": "/products/kharadar-cargo-trouser/moss-model.webp",
       "garmentFlatLay": "/products/kharadar-cargo-trouser/moss-flat.webp",
+      "tryOn": "/products/kharadar-cargo-trouser/moss-tryon.webp",
       "detail": "/products/kharadar-cargo-trouser/moss-detail.webp"
     },
     "tryOnCategory": "lower_body",
     "overlay": {
-      "widthRatio": 1.136,
-      "topOffset": 1.119
+      "widthRatio": 1.04,
+      "topOffset": 1.16
     },
     "featuredOrder": "006"
   }

@@ -8,8 +8,7 @@
     "start": "next start",
     "lint": "eslint",
     "typecheck": "next typegen && tsc --noEmit",
-    "qa": "node scripts/qa-check.mjs",
-    "placeholders": "node scripts/generate-placeholders.mjs"
+    "qa": "node scripts/qa-check.mjs"
   },
   "dependencies": {
     "@gradio/client": "^2.9.0",

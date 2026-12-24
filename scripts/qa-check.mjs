@@ -23,7 +23,7 @@ await mkdir(OUT, { recursive: true });
 const PHOTO = {
   name: "me.jpg",
   mimeType: "image/jpeg",
-  buffer: await sharp(path.resolve(import.meta.dirname, "../public/models/form-umber.webp")).resize(1600).jpeg().toBuffer(),
+  buffer: await sharp(path.resolve(import.meta.dirname, "../public/models/model-bilal.webp")).resize(1600).jpeg().toBuffer(),
 };
 const browser = await chromium.launch();
 

@@ -70,33 +70,26 @@ export const storeConfig = {
     maxUploadBytes: 12 * 1024 * 1024,
     /**
      * Ready-made models for shoppers without a photo. `anchors` are fractions of the image:
-     * shoulder centre x, shoulder line y, shoulder width. The current mannequins share one 800x1200 grid.
+     * shoulder centre x, shoulder line y, shoulder width.
      */
     presets: [
       {
-        id: "form-sand",
-        label: "Sand",
-        src: "/models/form-sand.webp",
-        aspect: 800 / 1200,
-        anchors: { cx: 0.5, shoulderY: 272 / 1200, shoulderW: 236 / 800 },
+        id: "model-bilal",
+        label: "Bilal",
+        src: "/models/model-bilal.webp",
+        aspect: 832 / 1248,
+        anchors: { cx: 0.508, shoulderY: 0.25, shoulderW: 0.313 },
       },
       {
-        id: "form-umber",
-        label: "Umber",
-        src: "/models/form-umber.webp",
-        aspect: 800 / 1200,
-        anchors: { cx: 0.5, shoulderY: 272 / 1200, shoulderW: 236 / 800 },
-      },
-      {
-        id: "form-chestnut",
-        label: "Chestnut",
-        src: "/models/form-chestnut.webp",
-        aspect: 800 / 1200,
-        anchors: { cx: 0.5, shoulderY: 272 / 1200, shoulderW: 236 / 800 },
+        id: "model-aisha",
+        label: "Aisha",
+        src: "/models/model-aisha.webp",
+        aspect: 832 / 1248,
+        anchors: { cx: 0.505, shoulderY: 0.226, shoulderW: 0.318 },
       },
     ],
     /** Which preset the hero dresses, and its transparent cut-out. */
-    hero: { presetId: "form-sand", src: "/models/form-sand-cutout.webp" },
+    hero: { presetId: "model-bilal", src: "/models/model-bilal-cutout.webp" },
   },
 
   /** Semantic palette, injected as CSS variables. Components only ever use these names. */
