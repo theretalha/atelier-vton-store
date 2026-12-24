@@ -40,6 +40,8 @@ class Item:
     """Boxes on the flat-lay that hold embroidery. When set, everything outside them is plain cloth."""
     worn_trim: list[tuple[float, float, float, float]] = field(default_factory=list)
     """The same boxes for the worn shot."""
+    detail_crop: tuple[float, float, float, float] = (0, 0, 1, 1)
+    """Part of the close-up to keep, as left, top, right, bottom fractions."""
     match_flat: bool = False
     """Tint the worn shot and close-up to the flat-lay's shade."""
     by_hue: bool = False
@@ -56,6 +58,7 @@ ITEMS = {
         [(0.43, -0.02), (0.416, 0.018), (0.472, 0.043), (0.474, 0.071), (0.505, 0.079), (0.538, 0.071), (0.538, 0.046), (0.602, 0.031), (0.613, 0.018), (0.60, -0.02)],
         trim=[(0.36, 0, 0.66, 0.10), (0.43, 0.04, 0.59, 0.41), (0, 0.55, 0.22, 0.65), (0.78, 0.55, 1, 0.65)],
         worn_trim=[(0.45, 0.172, 0.573, 0.214), (0.486, 0.2, 0.537, 0.39), (0.28, 0.5, 0.37, 0.53), (0.652, 0.5, 0.735, 0.53)],
+        detail_crop=(0.12, 0.24, 0.88, 1),
     ),
     "indus-linen-shirt": Item(
         "sage", {"chalk": "#e4dfd3", "indigo": "#34435e"}, "upper", 34,
@@ -69,6 +72,7 @@ ITEMS = {
         "emerald", {"rosewood": "#7f3541", "midnight": "#262c48"}, "full", 38,
         [(0.33, -0.02), (0.35, 0.03), (0.40, 0.055), (0.47, 0.068), (0.53, 0.068), (0.60, 0.055), (0.65, 0.03), (0.67, -0.02)],
         by_hue=True,
+        match_flat=True,
     ),
     "kharadar-cargo-trouser": Item(
         "moss", {"sand": "#b9a27c", "ink": "#2d2e33"}, "lower", 32,
@@ -229,6 +233,8 @@ def main() -> None:
             shots["model"] = (photo, cloth_mask(photo, item.cloth, segmenter), 84)
         if (path := RAW / f"{slug}__detail.png").exists():
             photo = Image.open(path).convert("RGB")
+            x0, y0, x1, y1 = item.detail_crop
+            photo = photo.crop((round(x0 * photo.width), round(y0 * photo.height), round(x1 * photo.width), round(y1 * photo.height)))
             shots["detail"] = (photo, np.ones((photo.height, photo.width), np.float32), 82)
 
         for kind, (image, mask, quality) in shots.items():
