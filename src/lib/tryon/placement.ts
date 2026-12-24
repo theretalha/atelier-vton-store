@@ -17,9 +17,6 @@ export interface FitAdjustment {
 
 export const NO_ADJUSTMENT: FitAdjustment = { dx: 0, dy: 0, scale: 1, rotate: 0 };
 
-/** Preset mannequins share the 800x1200 grid in scripts/generate-placeholders.mjs. */
-export const PRESET_ANCHORS: BodyAnchors = { cx: 0.5, shoulderY: 272 / 1200, shoulderW: 236 / 800 };
-
 /** A typical phone portrait, used when detection is not confident. */
 export const DEFAULT_ANCHORS: BodyAnchors = { cx: 0.5, shoulderY: 0.28, shoulderW: 0.36 };
 

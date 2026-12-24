@@ -14,7 +14,7 @@ from dataclasses import dataclass, field
 from pathlib import Path
 
 import numpy as np
-from PIL import Image, ImageFilter
+from PIL import Image, ImageDraw, ImageFilter
 from rembg import new_session, remove
 
 ROOT = Path(__file__).resolve().parent.parent
@@ -33,7 +33,8 @@ class Item:
     """Which cloth to recolour on the worn shot: upper, lower or full."""
     spread: float = 26.0
     """How far from the base colour (LAB units) still counts as this garment."""
-    keep: dict[str, float] = field(default_factory=dict)
+    neck: list[tuple[float, float]] = field(default_factory=list)
+    """Polygon of the visible neck opening on the trimmed flat-lay, as fractions of its size."""
 
 
 ITEMS = {
@@ -104,6 +105,16 @@ def trim(image: Image.Image) -> Image.Image:
     return image.crop(box) if box else image
 
 
+def open_neck(flat: Image.Image, polygon: list[tuple[float, float]]) -> Image.Image:
+    """Clears the lining seen through the neck opening, with a soft edge."""
+    hole = Image.new("L", flat.size, 255)
+    ImageDraw.Draw(hole).polygon([(x * flat.width, y * flat.height) for x, y in polygon], fill=0)
+    alpha = np.asarray(flat.getchannel("A"), np.float32) * np.asarray(hole.filter(ImageFilter.GaussianBlur(1.2))) / 255
+    out = flat.copy()
+    out.putalpha(Image.fromarray(alpha.astype(np.uint8)))
+    return out
+
+
 def cloth_mask(photo: Image.Image, kind: str, session) -> np.ndarray:
     """u2net_cloth_seg stacks three masks vertically: upper body, lower body, full body."""
     stacked = remove(photo.convert("RGB"), session=session, only_mask=True).convert("L")
@@ -143,10 +154,12 @@ def main() -> None:
             shots["detail"] = (photo, np.ones((photo.height, photo.width), np.float32), 82)
 
         for kind, (image, mask, quality) in shots.items():
-            save(image, out / f"{item.base}-{kind}.webp", quality)
-            for colour, hex_ in item.others.items():
-                painted = recolor(image, mask, hex_, item.spread)
-                save(painted if kind == "flat" else painted.convert("RGB"), out / f"{colour}-{kind}.webp", quality)
+            painted = {item.base: image}
+            painted |= {colour: recolor(image, mask, hex_, item.spread) for colour, hex_ in item.others.items()}
+            for colour, shot in painted.items():
+                save(shot if kind == "flat" else shot.convert("RGB"), out / f"{colour}-{kind}.webp", quality)
+                if kind == "flat" and item.neck:
+                    save(open_neck(shot, item.neck), out / f"{colour}-tryon.webp", quality)
         print(slug, ", ".join(shots) or "no photos yet")
 
     for name in PRESETS:

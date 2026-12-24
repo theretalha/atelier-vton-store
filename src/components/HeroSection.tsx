@@ -8,19 +8,15 @@ import { useDeviceTier } from "@/context/DeviceTierContext";
 import { useShop } from "@/context/StoreContext";
 import { usePointerLight } from "@/hooks/usePointerLight";
 import type { Product } from "@/lib/repository/types";
-import { PRESET_ANCHORS } from "@/lib/tryon/placement";
 import { FitLayers } from "./FitLayers";
 import { ProductImage } from "./ProductImage";
 import { Reveal } from "./Reveal";
 
 const FabricGrain = dynamic(() => import("./FabricGrain"), { ssr: false });
 
-const FORM = {
-  src: storeConfig.tryOn.heroForm,
-  aspect: 800 / 1200,
-  anchors: PRESET_ANCHORS,
-  alt: "Tailor's mannequin",
-};
+const { hero, presets } = storeConfig.tryOn;
+const preset = presets.find((p) => p.id === hero.presetId) ?? presets[0];
+const HERO_MODEL = { src: hero.src, aspect: preset.aspect, anchors: preset.anchors, alt: "Model facing the camera" };
 
 /** The product is the pitch: the hero is a working fitting, on every tier. */
 export function HeroSection({ products }: { products: Product[] }) {
@@ -76,7 +72,7 @@ export function HeroSection({ products }: { products: Product[] }) {
         <Reveal index={3} className="flex flex-col items-center justify-end lg:pt-8">
           <div className="flex w-full max-w-[34rem] items-end justify-center gap-4 sm:gap-6">
             <fieldset className="grid shrink-0 gap-2 pb-6">
-              <legend className="sr-only">Dress the mannequin</legend>
+              <legend className="sr-only">Dress the model</legend>
               {products.map((p) => (
                 <label
                   key={p.id}
@@ -107,9 +103,9 @@ export function HeroSection({ products }: { products: Product[] }) {
               <div className={light.active ? "tilt" : undefined}>
                 <div className="relative mx-auto aspect-[2/3] max-h-[41rem] w-full max-w-[27.4rem]">
                   <FitLayers
-                    person={FORM}
+                    person={HERO_MODEL}
                     product={selected}
-                    garmentSrc={selected.images.garmentFlatLay}
+                    garmentSrc={selected.images.tryOn ?? selected.images.garmentFlatLay}
                     compare={compare}
                     eager
                   />

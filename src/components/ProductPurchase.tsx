@@ -20,7 +20,7 @@ export function ProductPurchase({ product }: { product: Product }) {
         <div className="relative col-span-2 aspect-[4/5] overflow-hidden rounded-[2px] sm:aspect-[5/6]">
           <ProductImage
             src={pick.images.model}
-            alt={`${product.name} in ${pick.color}, worn on a mannequin`}
+            alt={`${product.name} in ${pick.color}, worn`}
             fill
             quality={75}
             loading="eager"

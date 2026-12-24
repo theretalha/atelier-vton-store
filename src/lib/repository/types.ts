@@ -4,8 +4,13 @@ export type TryOnCategory = "upper_body" | "lower_body" | "dresses";
 export interface ProductImages {
   /** Garment worn, portrait. */
   model: string;
-  /** Background-free garment, tightly cropped. This is what the try-on places on a photo. */
+  /** Background-free garment, tightly cropped. */
   garmentFlatLay: string;
+  /**
+   * The flat-lay with its neck opening cut away, so the shopper's own neck shows through.
+   * Must have the same dimensions as garmentFlatLay, which is used when this is missing.
+   */
+  tryOn?: string;
   detail: string;
 }
 

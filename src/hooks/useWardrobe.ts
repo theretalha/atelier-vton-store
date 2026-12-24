@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { storeConfig } from "@/config/store.config";
 import { preparePhoto } from "@/lib/tryon/image";
-import { type BodyAnchors, PRESET_ANCHORS } from "@/lib/tryon/placement";
+import type { BodyAnchors } from "@/lib/tryon/placement";
 import { type Avatar, deleteAvatar, loadAvatar, saveAvatar } from "@/lib/tryon/wardrobe";
 
 const { presets, maxUploadBytes } = storeConfig.tryOn;
@@ -34,9 +34,9 @@ function toModel(avatar: Avatar): WardrobeModel {
     kind: "preset",
     presetId: preset.id,
     src: preset.src,
-    aspect: 800 / 1200,
-    anchors: PRESET_ANCHORS,
-    alt: `${preset.label} mannequin`,
+    aspect: preset.aspect,
+    anchors: preset.anchors,
+    alt: `${preset.label}, model`,
   };
 }
 

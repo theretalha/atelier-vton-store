@@ -95,7 +95,7 @@ function Studio({ product, initialColor, model, wardrobe, ai, onPickProduct }: S
           <FittingStage
             model={model}
             product={product}
-            garmentSrc={pick.images.garmentFlatLay}
+            garmentSrc={pick.images.tryOn ?? pick.images.garmentFlatLay}
             adjust={adjust}
             onAdjust={setAdjust}
             compare={compare}
@@ -259,7 +259,7 @@ function PhotoPicker({ model, wardrobe }: { model: WardrobeModel; wardrobe: Retu
             key={p.id}
             type="button"
             aria-pressed={model.presetId === p.id}
-            aria-label={`Use the ${p.label} mannequin`}
+            aria-label={`Use ${p.label} as the model`}
             onClick={() => choosePreset(p.id)}
             className="relative h-20 w-14 overflow-hidden rounded-[2px] border border-line aria-pressed:border-2 aria-pressed:border-ink"
           >

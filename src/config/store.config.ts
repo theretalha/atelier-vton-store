@@ -68,13 +68,35 @@ export const storeConfig = {
     /** Categories the Space handles; the rest go straight to the fit preview. */
     supportedCategories: ["upper_body"] as readonly string[],
     maxUploadBytes: 12 * 1024 * 1024,
+    /**
+     * Ready-made models for shoppers without a photo. `anchors` are fractions of the image:
+     * shoulder centre x, shoulder line y, shoulder width. The current mannequins share one 800x1200 grid.
+     */
     presets: [
-      { id: "form-sand", label: "Sand", src: "/models/form-sand.webp" },
-      { id: "form-umber", label: "Umber", src: "/models/form-umber.webp" },
-      { id: "form-chestnut", label: "Chestnut", src: "/models/form-chestnut.webp" },
+      {
+        id: "form-sand",
+        label: "Sand",
+        src: "/models/form-sand.webp",
+        aspect: 800 / 1200,
+        anchors: { cx: 0.5, shoulderY: 272 / 1200, shoulderW: 236 / 800 },
+      },
+      {
+        id: "form-umber",
+        label: "Umber",
+        src: "/models/form-umber.webp",
+        aspect: 800 / 1200,
+        anchors: { cx: 0.5, shoulderY: 272 / 1200, shoulderW: 236 / 800 },
+      },
+      {
+        id: "form-chestnut",
+        label: "Chestnut",
+        src: "/models/form-chestnut.webp",
+        aspect: 800 / 1200,
+        anchors: { cx: 0.5, shoulderY: 272 / 1200, shoulderW: 236 / 800 },
+      },
     ],
-    /** Transparent mannequin used by the hero fitting. */
-    heroForm: "/models/form-sand-cutout.webp",
+    /** Which preset the hero dresses, and its transparent cut-out. */
+    hero: { presetId: "form-sand", src: "/models/form-sand-cutout.webp" },
   },
 
   /** Semantic palette, injected as CSS variables. Components only ever use these names. */
