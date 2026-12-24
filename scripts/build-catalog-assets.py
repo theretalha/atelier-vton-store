@@ -31,26 +31,31 @@ class Item:
     others: dict[str, str]
     """Other colour slugs and their target hex."""
     cloth: str = "upper"
-    """Which cloth to recolour on the worn shot: upper, lower or full."""
+    """Which cloth to recolour on the worn shot: upper, lower, coat (worn open over a top) or full."""
     spread: float = 26.0
     """How far from the base colour (LAB units) still counts as this garment."""
     neck: list[tuple[float, float]] = field(default_factory=list)
     """Polygon of the visible neck opening on the trimmed flat-lay, as fractions of its size."""
     trim: list[tuple[float, float, float, float]] = field(default_factory=list)
     """Boxes on the flat-lay that hold embroidery. When set, everything outside them is plain cloth."""
+    worn_trim: list[tuple[float, float, float, float]] = field(default_factory=list)
+    """The same boxes for the worn shot."""
+    match_flat: bool = False
+    """Tint the worn shot and close-up to the flat-lay's shade."""
     by_hue: bool = False
     """Tell cloth from trim by hue. Suits strongly coloured cloth with gold work."""
 
 
 ITEMS = {
     "margalla-overcoat": Item(
-        "camel", {"charcoal": "#3a3a3d", "olive": "#5b5d45"}, "upper", 34,
+        "camel", {"charcoal": "#3a3a3d", "olive": "#5b5d45"}, "coat", 34,
         [(0.42, -0.02), (0.40, 0.022), (0.409, 0.128), (0.45, 0.215), (0.488, 0.29), (0.526, 0.215), (0.576, 0.128), (0.593, 0.017), (0.58, -0.02)],
     ),
     "noor-zari-kurta": Item(
         "ivory", {"bottle": "#234238", "maroon": "#5d2029"}, "full", 17,
         [(0.43, -0.02), (0.416, 0.018), (0.472, 0.043), (0.474, 0.071), (0.505, 0.079), (0.538, 0.071), (0.538, 0.046), (0.602, 0.031), (0.613, 0.018), (0.60, -0.02)],
         trim=[(0.36, 0, 0.66, 0.10), (0.43, 0.04, 0.59, 0.41), (0, 0.55, 0.22, 0.65), (0.78, 0.55, 1, 0.65)],
+        worn_trim=[(0.45, 0.172, 0.573, 0.214), (0.486, 0.2, 0.537, 0.39), (0.28, 0.5, 0.37, 0.53), (0.652, 0.5, 0.735, 0.53)],
     ),
     "indus-linen-shirt": Item(
         "sage", {"chalk": "#e4dfd3", "indigo": "#34435e"}, "upper", 34,
@@ -68,6 +73,7 @@ ITEMS = {
     "kharadar-cargo-trouser": Item(
         "moss", {"sand": "#b9a27c", "ink": "#2d2e33"}, "lower", 32,
         [(0.23, -0.02), (0.24, 0.004), (0.36, 0.02), (0.50, 0.026), (0.66, 0.02), (0.77, 0.004), (0.78, -0.02)],
+        match_flat=True,
     ),
 }
 PRESETS = ["model-aisha", "model-bilal", "model-zara"]
@@ -96,14 +102,22 @@ def to_rgb(lab: np.ndarray) -> np.ndarray:
     return (np.clip(c, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
-def recolor(image: Image.Image, cloth: np.ndarray, target_hex: str, item: Item, boxes: bool = False) -> Image.Image:
+def hex_lab(code: str) -> np.ndarray:
+    return to_lab(np.array([[int(code[i : i + 2], 16) for i in (1, 3, 5)]], np.uint8))[0]
+
+
+def shade(lab: np.ndarray, cloth: np.ndarray) -> np.ndarray:
+    """The garment's own colour. Folds drag the median down, so read lightness from lit cloth."""
+    solid = lab[cloth > 0.6]
+    return np.array([np.percentile(solid[:, 0], 65), *np.median(solid[:, 1:], axis=0)])
+
+
+def recolor(image: Image.Image, cloth: np.ndarray, target: np.ndarray, item: Item, trim: list) -> Image.Image:
     """`cloth` is a 0..1 mask of where the garment may be."""
     rgba = np.asarray(image.convert("RGBA"))
     lab = to_lab(rgba[..., :3])
     solid = cloth > 0.6
-    base = np.median(lab[solid], axis=0)
-    # Folds drag the median down. Aim the target at lit cloth, so dark colourways stay dark.
-    base[0] = np.percentile(lab[solid][:, 0], 65)
+    base = shade(lab, cloth)
 
     # Shadows and highlights shift lightness far more than hue, so weigh lightness lightly.
     d = np.sqrt((0.3 * (lab[..., 0] - base[0])) ** 2 + (lab[..., 1] - base[1]) ** 2 + (lab[..., 2] - base[2]) ** 2)
@@ -113,16 +127,15 @@ def recolor(image: Image.Image, cloth: np.ndarray, target_hex: str, item: Item, 
         turn = np.abs((turn + 180) % 360 - 180)
         shadow = np.clip((16 - lab[..., 0]) / 6, 0, 1) * np.clip((9 - np.hypot(lab[..., 1], lab[..., 2])) / 3, 0, 1)
         weight = np.maximum(np.clip((58 - turn) / 14, 0, 1), shadow)
-    if boxes and item.trim:
+    if trim:
         h, w = cloth.shape
         plain = np.ones_like(cloth, bool)
-        for x0, y0, x1, y1 in item.trim:
+        for x0, y0, x1, y1 in trim:
             plain[int(y0 * h) : int(y1 * h), int(x0 * w) : int(x1 * w)] = False
         weight = np.where(plain, 1, weight)
     weight = weight * cloth
     weight = np.asarray(Image.fromarray((weight * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))) / 255
 
-    target = to_lab(np.array([[int(target_hex[i : i + 2], 16) for i in (1, 3, 5)]], np.uint8))[0]
     # Dark cloth shows less contrast than light cloth, and the reverse.
     contrast = float(np.clip((target[0] + 25) / (base[0] + 25), 0.5, 1.0))
     # Leave headroom, or the lit side of pale cloth blows out to flat white.
@@ -171,14 +184,23 @@ def open_neck(flat: Image.Image, polygon: list[tuple[float, float]]) -> Image.Im
     return out
 
 
+def refine(mask: np.ndarray, photo: Image.Image, radius: int = 7, eps: float = 2e-4) -> np.ndarray:
+    """Guided filter: snaps the segmenter's coarse, stair-stepped edge to the edge in the photo."""
+    guide = np.asarray(photo.convert("L"), np.float64) / 255
+    blur = lambda a: ndimage.uniform_filter(a, 2 * radius + 1)  # noqa: E731
+    mean_g, mean_m = blur(guide), blur(mask)
+    slope = (blur(guide * mask) - mean_g * mean_m) / (blur(guide * guide) - mean_g**2 + eps)
+    soft = blur(slope) * guide + blur(mean_m - slope * mean_g)
+    return np.clip((soft - 0.3) / 0.45, 0, 1).astype(np.float32)
+
+
 def cloth_mask(photo: Image.Image, kind: str, session) -> np.ndarray:
     """u2net_cloth_seg stacks three masks vertically: upper body, lower body, full body."""
     stacked = remove(photo.convert("RGB"), session=session, only_mask=True).convert("L")
     w, h = photo.size
     parts = [np.asarray(stacked.crop((0, h * i, w, h * (i + 1))), np.float32) / 255 for i in range(stacked.height // h)]
-    if kind == "full" or len(parts) < 3:
-        return np.max(parts, axis=0)
-    return parts[0 if kind == "upper" else 1]
+    mask = np.max(parts, axis=0) if kind == "full" or len(parts) < 3 else parts[("upper", "lower", "coat").index(kind)]
+    return refine(ndimage.binary_closing(mask > 0.5, iterations=2).astype(np.float64), photo)
 
 
 def save(image: Image.Image, path: Path, quality: int, max_side: int = 1280) -> None:
@@ -210,8 +232,13 @@ def main() -> None:
             shots["detail"] = (photo, np.ones((photo.height, photo.width), np.float32), 82)
 
         for kind, (image, mask, quality) in shots.items():
+            trim_boxes = {"flat": item.trim, "model": item.worn_trim}.get(kind, [])
+            paint = lambda target: recolor(image, mask, target, item, trim_boxes)  # noqa: B023, E731
             painted = {item.base: image}
-            painted |= {colour: recolor(image, mask, hex_, item, boxes=kind == "flat") for colour, hex_ in item.others.items()}
+            if item.match_flat and kind != "flat" and "flat" in shots:
+                flat, flat_mask, _ = shots["flat"]
+                painted[item.base] = paint(shade(to_lab(np.asarray(flat.convert("RGB"))), flat_mask))
+            painted |= {colour: paint(hex_lab(code)) for colour, code in item.others.items()}
             for colour, shot in painted.items():
                 save(shot if kind == "flat" else shot.convert("RGB"), out / f"{colour}-{kind}.webp", quality)
                 if kind == "flat" and item.neck:

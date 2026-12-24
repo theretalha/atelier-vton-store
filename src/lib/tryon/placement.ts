@@ -105,5 +105,18 @@ export function detectAnchors({ data, width, height }: ImageData): BodyAnchors |
       return { cx, shoulderY: (y + 1) / height, shoulderW };
     }
   }
-  return null;
+
+  // Long hair hides the neck. Shoulders are then the first sharp widening within two head-widths.
+  const rise = Math.max(2, Math.round(height * 0.025));
+  const face = spans[Math.min(height - 1, head + Math.round(height * 0.08))].size;
+  const last = Math.min(height - 2 * rise, head + face * 2);
+  let above = head + Math.round(height * 0.08);
+  while (above < last && spans[above + rise].size < Math.max(spans[above].size, minHead) * 1.35) above++;
+  if (above >= last) return null;
+  const y = above + rise;
+  const { left, right, size } = spans[Math.min(height - 1, y + rise)];
+  const shoulderW = size / width;
+  const cx = (left + right + 1) / 2 / width;
+  if (shoulderW < 0.14 || shoulderW > 0.85 || Math.abs(cx - 0.5) > 0.3) return null;
+  return { cx, shoulderY: y / height, shoulderW };
 }

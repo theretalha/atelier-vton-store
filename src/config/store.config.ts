@@ -87,6 +87,13 @@ export const storeConfig = {
         aspect: 832 / 1248,
         anchors: { cx: 0.505, shoulderY: 0.226, shoulderW: 0.318 },
       },
+      {
+        id: "model-zara",
+        label: "Zara",
+        src: "/models/model-zara.webp",
+        aspect: 832 / 1248,
+        anchors: { cx: 0.518, shoulderY: 0.229, shoulderW: 0.352 },
+      },
     ],
     /** Which preset the hero dresses, and its transparent cut-out. */
     hero: { presetId: "model-bilal", src: "/models/model-bilal-cutout.webp" },
