@@ -42,7 +42,7 @@ export function ProductCard({ product, wide = false }: { product: Product; wide?
       alt={`${product.name} in ${pick.color}, worn`}
       fill
       sizes={wide ? "(min-width: 1024px) 30vw, 50vw" : "(min-width: 1024px) 30vw, (min-width: 480px) 50vw, 100vw"}
-      className="object-cover object-[50%_30%]"
+      className="object-cover object-[50%_8%]"
     />
   );
 

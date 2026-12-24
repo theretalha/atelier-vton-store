@@ -26,7 +26,7 @@ export function ProductPurchase({ product }: { product: Product }) {
             loading="eager"
             fetchPriority="high"
             sizes="(min-width: 1024px) 55vw, 100vw"
-            className="object-cover object-[50%_30%]"
+            className="object-cover object-[50%_8%]"
           />
         </div>
         <div
