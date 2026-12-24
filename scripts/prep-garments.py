@@ -20,7 +20,7 @@ import sys
 from collections import Counter
 from pathlib import Path
 
-from PIL import Image, ImageOps
+from PIL import Image, ImageOps, ImageStat
 
 ROOT = Path(__file__).resolve().parent.parent
 EXTENSIONS = {".jpg", ".jpeg", ".png", ".webp"}
@@ -52,11 +52,16 @@ def prepare(source: Path, session, max_side: int) -> Image.Image:
     with Image.open(source) as raw:
         photo = ImageOps.exif_transpose(raw).convert("RGBA")  # phones store rotation in EXIF
     photo.thumbnail((2000, 2000), Image.Resampling.LANCZOS)
+    # rembg always finds "something", even in an empty frame, so rule that out first.
+    if ImageStat.Stat(photo.convert("L")).stddev[0] < 3:
+        raise ValueError("photo looks blank")
     cut = remove(photo, session=session, post_process_mask=True)
 
     # Trim on solid pixels only; faint halo pixels would throw off the try-on placement.
-    box = cut.getchannel("A").point(lambda a: 255 if a > 24 else 0).getbbox()
-    if box is None:
+    alpha = cut.getchannel("A")
+    box = alpha.point(lambda a: 255 if a > 24 else 0).getbbox()
+    solid = sum(alpha.histogram()[200:]) / (cut.width * cut.height)
+    if box is None or solid < 0.02:
         raise ValueError("no garment found, try a plainer background")
     cut = cut.crop(box)
     cut.thumbnail((max_side, max_side), Image.Resampling.LANCZOS)

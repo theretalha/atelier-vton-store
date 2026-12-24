@@ -16,6 +16,7 @@ from pathlib import Path
 import numpy as np
 from PIL import Image, ImageDraw, ImageFilter
 from rembg import new_session, remove
+from scipy import ndimage
 
 ROOT = Path(__file__).resolve().parent.parent
 RAW = ROOT / "raw-photos"
@@ -35,15 +36,39 @@ class Item:
     """How far from the base colour (LAB units) still counts as this garment."""
     neck: list[tuple[float, float]] = field(default_factory=list)
     """Polygon of the visible neck opening on the trimmed flat-lay, as fractions of its size."""
+    trim: list[tuple[float, float, float, float]] = field(default_factory=list)
+    """Boxes on the flat-lay that hold embroidery. When set, everything outside them is plain cloth."""
+    by_hue: bool = False
+    """Tell cloth from trim by hue. Suits strongly coloured cloth with gold work."""
 
 
 ITEMS = {
-    "margalla-overcoat": Item("camel", {"charcoal": "#3a3a3d", "olive": "#5b5d45"}, "upper", 34),
-    "noor-zari-kurta": Item("ivory", {"bottle": "#234238", "maroon": "#5d2029"}, "full", 17),
-    "indus-linen-shirt": Item("sage", {"chalk": "#e4dfd3", "indigo": "#34435e"}, "upper", 34),
-    "saddar-boxy-hoodie": Item("graphite", {"clay": "#a4613f", "oat": "#d8cbb2"}, "upper", 30),
-    "mehr-silk-anarkali": Item("emerald", {"rosewood": "#7f3541", "midnight": "#262c48"}, "full", 38),
-    "kharadar-cargo-trouser": Item("moss", {"sand": "#b9a27c", "ink": "#2d2e33"}, "lower", 32),
+    "margalla-overcoat": Item(
+        "camel", {"charcoal": "#3a3a3d", "olive": "#5b5d45"}, "upper", 34,
+        [(0.42, -0.02), (0.40, 0.022), (0.409, 0.128), (0.45, 0.215), (0.488, 0.29), (0.526, 0.215), (0.576, 0.128), (0.593, 0.017), (0.58, -0.02)],
+    ),
+    "noor-zari-kurta": Item(
+        "ivory", {"bottle": "#234238", "maroon": "#5d2029"}, "full", 17,
+        [(0.43, -0.02), (0.416, 0.018), (0.472, 0.043), (0.474, 0.071), (0.505, 0.079), (0.538, 0.071), (0.538, 0.046), (0.602, 0.031), (0.613, 0.018), (0.60, -0.02)],
+        trim=[(0.36, 0, 0.66, 0.10), (0.43, 0.04, 0.59, 0.41), (0, 0.55, 0.22, 0.65), (0.78, 0.55, 1, 0.65)],
+    ),
+    "indus-linen-shirt": Item(
+        "sage", {"chalk": "#e4dfd3", "indigo": "#34435e"}, "upper", 34,
+        [(0.41, -0.02), (0.415, 0.05), (0.45, 0.10), (0.485, 0.125), (0.515, 0.165), (0.535, 0.13), (0.575, 0.10), (0.615, 0.05), (0.62, -0.02)],
+    ),
+    "saddar-boxy-hoodie": Item(
+        "marl", {"clay": "#a4613f", "oat": "#d8cbb2"}, "upper", 30,
+        [(0.40, -0.02), (0.33, 0.03), (0.37, 0.07), (0.41, 0.11), (0.46, 0.135), (0.50, 0.155), (0.55, 0.125), (0.60, 0.095), (0.64, 0.05), (0.66, 0.03), (0.60, -0.02)],
+    ),
+    "mehr-silk-anarkali": Item(
+        "emerald", {"rosewood": "#7f3541", "midnight": "#262c48"}, "full", 38,
+        [(0.33, -0.02), (0.35, 0.03), (0.40, 0.055), (0.47, 0.068), (0.53, 0.068), (0.60, 0.055), (0.65, 0.03), (0.67, -0.02)],
+        by_hue=True,
+    ),
+    "kharadar-cargo-trouser": Item(
+        "moss", {"sand": "#b9a27c", "ink": "#2d2e33"}, "lower", 32,
+        [(0.23, -0.02), (0.24, 0.004), (0.36, 0.02), (0.50, 0.026), (0.66, 0.02), (0.77, 0.004), (0.78, -0.02)],
+    ),
 }
 PRESETS = ["model-aisha", "model-bilal", "model-zara"]
 
@@ -71,7 +96,7 @@ def to_rgb(lab: np.ndarray) -> np.ndarray:
     return (np.clip(c, 0, 1) * 255 + 0.5).astype(np.uint8)
 
 
-def recolor(image: Image.Image, cloth: np.ndarray, target_hex: str, spread: float) -> Image.Image:
+def recolor(image: Image.Image, cloth: np.ndarray, target_hex: str, item: Item, boxes: bool = False) -> Image.Image:
     """`cloth` is a 0..1 mask of where the garment may be."""
     rgba = np.asarray(image.convert("RGBA"))
     lab = to_lab(rgba[..., :3])
@@ -80,12 +105,26 @@ def recolor(image: Image.Image, cloth: np.ndarray, target_hex: str, spread: floa
 
     # Shadows and highlights shift lightness far more than hue, so weigh lightness lightly.
     d = np.sqrt((0.3 * (lab[..., 0] - base[0])) ** 2 + (lab[..., 1] - base[1]) ** 2 + (lab[..., 2] - base[2]) ** 2)
-    weight = np.clip((spread - d) / (spread * 0.35), 0, 1) * cloth
+    weight = np.clip((item.spread - d) / (item.spread * 0.35), 0, 1)
+    if item.by_hue:
+        along = (lab[..., 1:] @ base[1:]) / float(base[1:] @ base[1:])
+        shadow = np.clip((24 - lab[..., 0]) / 8, 0, 1)
+        weight = np.maximum(np.clip((along - 0.2) / 0.2, 0, 1), shadow)
+    if boxes and item.trim:
+        h, w = cloth.shape
+        plain = np.ones_like(cloth, bool)
+        for x0, y0, x1, y1 in item.trim:
+            plain[int(y0 * h) : int(y1 * h), int(x0 * w) : int(x1 * w)] = False
+        weight = np.where(plain, 1, weight)
+    weight = weight * cloth
     weight = np.asarray(Image.fromarray((weight * 255).astype(np.uint8)).filter(ImageFilter.GaussianBlur(0.8))) / 255
 
     target = to_lab(np.array([[int(target_hex[i : i + 2], 16) for i in (1, 3, 5)]], np.uint8))[0]
     # Dark cloth shows less contrast than light cloth, and the reverse.
     contrast = float(np.clip((target[0] + 25) / (base[0] + 25), 0.5, 1.35))
+    # Leave headroom, or the lit side of pale cloth blows out to flat white.
+    lift = float(np.percentile(lab[solid][:, 0], 97) - base[0])
+    contrast = min(contrast, max(97 - float(target[0]), 3) / max(lift, 1))
     out = lab.copy()
     out[..., 0] = np.clip(target[0] + (lab[..., 0] - base[0]) * contrast, 0, 100)
     out[..., 1:] = target[1:] + (lab[..., 1:] - base[1:]) * 0.45
@@ -97,7 +136,21 @@ def recolor(image: Image.Image, cloth: np.ndarray, target_hex: str, spread: floa
 
 
 def cut_out(photo: Image.Image, session) -> Image.Image:
-    return remove(photo.convert("RGB"), session=session, post_process_mask=False).convert("RGBA")
+    cut = remove(photo.convert("RGB"), session=session, post_process_mask=False).convert("RGBA")
+    # White labels and buttons get mistaken for background. Fill small enclosed holes only:
+    # the gap between a sleeve and the body is larger, and must stay open.
+    alpha = np.asarray(cut.getchannel("A")).copy()
+    holes, count = ndimage.label(alpha < 128)
+    border = set(np.unique(np.concatenate([holes[0], holes[-1], holes[:, 0], holes[:, -1]])))
+    sizes = np.bincount(holes.ravel())
+    for i in range(1, count + 1):
+        if i not in border and sizes[i] < alpha.size * 0.002:
+            alpha[ndimage.binary_dilation(holes == i, iterations=3)] = 255
+    # Pull the edge in slightly so no studio backdrop shows as a halo.
+    alpha = np.clip((alpha.astype(np.float32) - 96) / 150, 0, 1) * 255
+    out = photo.convert("RGBA")
+    out.putalpha(Image.fromarray(alpha.astype(np.uint8)))
+    return out
 
 
 def trim(image: Image.Image) -> Image.Image:
@@ -155,7 +208,7 @@ def main() -> None:
 
         for kind, (image, mask, quality) in shots.items():
             painted = {item.base: image}
-            painted |= {colour: recolor(image, mask, hex_, item.spread) for colour, hex_ in item.others.items()}
+            painted |= {colour: recolor(image, mask, hex_, item, boxes=kind == "flat") for colour, hex_ in item.others.items()}
             for colour, shot in painted.items():
                 save(shot if kind == "flat" else shot.convert("RGB"), out / f"{colour}-{kind}.webp", quality)
                 if kind == "flat" and item.neck:

@@ -22,6 +22,9 @@ const WORN = (who, what, wall) =>
 const PERSON = (who) =>
   `Full body studio photograph, head to shoes with space above and below. ${who} standing straight and facing the camera, neutral relaxed expression, arms hanging straight down and slightly away from the body, feet shoulder-width apart. Wearing a plain fitted white crew-neck t-shirt, slim plain charcoal trousers and simple white trainers. Plain seamless light warm grey studio background, soft even light, natural skin texture, 50mm lens, photorealistic, perfectly centred.`;
 
+const DETAIL = (what) =>
+  `Extreme close-up product photograph of ${what}, filling the whole frame. Raking soft daylight, shallow depth of field, crisp visible weave and stitching, true-to-life colour, photorealistic macro.`;
+
 const GARMENTS = {
   "margalla-overcoat": "a long double-breasted camel wool overcoat with wide peak lapels, six dark horn buttons and two flap pockets, long sleeves hanging straight down, buttoned",
   "noor-zari-kurta": "a knee-length ivory raw silk men's kurta with a mandarin collar, buttoned placket with fine antique gold zari embroidery, gold embroidered cuffs, long sleeves hanging straight down",
@@ -33,12 +36,18 @@ const GARMENTS = {
 
 const JOBS = {
   ...Object.fromEntries(Object.entries(GARMENTS).map(([slug, what]) => [`${slug}__flat`, GARMENT(what)])),
-  "margalla-overcoat__model": WORN("A 35-year-old Pakistani man with short dark hair and a trimmed beard", "a long double-breasted camel wool overcoat with wide peak lapels and dark horn buttons over a white crew-neck t-shirt, charcoal trousers and brown leather shoes", "warm stone grey"),
-  "noor-zari-kurta__model": WORN("A 32-year-old Pakistani man with neat dark hair and a short beard", "a knee-length ivory raw silk kurta with a mandarin collar and antique gold zari embroidery on the placket and cuffs, ivory shalwar trousers and tan leather khussa shoes", "muted sage green"),
-  "indus-linen-shirt__model": WORN("A 28-year-old Pakistani man with wavy dark hair", "a sage green washed linen short-sleeve camp-collar shirt with one chest pocket, worn untucked, with stone linen trousers and leather sandals", "warm cream"),
-  "saddar-boxy-hoodie__model": WORN("A 27-year-old Pakistani woman with long dark hair", "a boxy oversized graphite grey fleece hoodie with cream drawcords and a kangaroo pocket, no logo, wide olive cargo trousers and white trainers", "cool concrete grey"),
-  "mehr-silk-anarkali__model": WORN("A 30-year-old Pakistani woman with dark hair in a low bun and small gold earrings", "a full-length emerald green silk anarkali dress with fitted bodice, three-quarter sleeves, wide flared skirt, gold gota embroidery on neckline, waistband and hem", "dusty terracotta pink"),
-  "kharadar-cargo-trouser__model": WORN("A 29-year-old Pakistani man with a short fade haircut", "a plain cream t-shirt tucked into wide-leg moss green cotton twill cargo trousers with a large flap pocket on each thigh, and chunky white trainers", "pale olive grey"),
+  "margalla-overcoat__model": WORN("A 35-year-old Pakistani man with short dark hair and a trimmed beard", "a long double-breasted camel wool overcoat with raglan sleeves, wide notch lapels, six dark horn buttons and slanted welt pockets, over a white crew-neck t-shirt, charcoal trousers and brown leather shoes", "warm stone grey"),
+  "noor-zari-kurta__model": WORN("A 32-year-old Pakistani man with neat dark hair and a short beard", "a knee-length plain ivory silk kurta with a narrow gold zari trim on the mandarin collar, placket edges and cuffs, small gold buttons, side slits, ivory shalwar trousers and tan leather khussa shoes", "muted sage green"),
+  "indus-linen-shirt__model": WORN("A 28-year-old Pakistani man with wavy dark hair", "a sage green washed linen short-sleeve button-up shirt with a point collar, pale buttons and one chest pocket, top button open, worn untucked, with stone linen trousers and leather sandals", "warm cream"),
+  "saddar-boxy-hoodie__model": WORN("A 27-year-old Pakistani woman with long dark hair", "a boxy heather grey marl fleece pullover hoodie with thick cream rope drawcords and a kangaroo pocket, no logo, wide olive cargo trousers and white trainers", "cool concrete grey"),
+  "mehr-silk-anarkali__model": WORN("A 30-year-old Pakistani woman with dark hair in a low bun and small gold earrings", "a plain emerald green silk anarkali dress, wide round neckline edged in narrow gold gota trim, fitted bodice, long sleeves with gold trim cuffs, flared ankle-length skirt with a gold gota border at the hem", "dusty terracotta pink"),
+  "kharadar-cargo-trouser__model": WORN("A 29-year-old Pakistani man with a short fade haircut", "a plain cream t-shirt tucked into high-waisted wide-leg forest green cotton twill cargo trousers with a large flap pocket on each thigh, and chunky white trainers", "pale olive grey"),
+  "margalla-overcoat__detail": DETAIL("a camel brushed wool overcoat lapel edge with one dark horn button and its buttonhole"),
+  "noor-zari-kurta__detail": DETAIL("an ivory silk kurta placket edged with narrow antique gold zari trim and two small gold buttons"),
+  "indus-linen-shirt__detail": DETAIL("a sage green washed linen shirt placket with a pale corozo button and a chest pocket corner"),
+  "saddar-boxy-hoodie__detail": DETAIL("a heather grey marl fleece hoodie neckline with a thick cream rope drawcord and metal eyelet"),
+  "mehr-silk-anarkali__detail": DETAIL("the hem border of an emerald green silk dress with a woven gold gota trim"),
+  "kharadar-cargo-trouser__detail": DETAIL("a forest green cotton twill cargo pocket flap with double stitching"),
   "model-aisha": PERSON("A 29-year-old Pakistani woman of average build with dark hair tied back"),
   "model-bilal": PERSON("A 31-year-old Pakistani man of average build with short dark hair and a trimmed beard"),
   "model-zara": PERSON("A 38-year-old plus-size South Asian woman with shoulder-length dark hair tucked behind her shoulders"),
@@ -59,7 +68,7 @@ async function worker() {
   for (let job = queue.shift(); job; job = queue.shift()) {
     const [name, prompt] = job;
     try {
-      const { data } = await client.predict("/generate", [prompt, "1024x1536 ( 2:3 )", seed, 8, 3, false, []]);
+      const { data } = await client.predict("/generate", [prompt, name.endsWith("__detail") ? "896x1152 ( 7:9 )" : "1024x1536 ( 2:3 )", seed, 8, 3, false, []]);
       const res = await fetch(data[0].at(-1).image.url);
       if (!res.ok) throw new Error(`download failed (${res.status})`);
       await writeFile(path.join(OUT, `${name}.png`), Buffer.from(await res.arrayBuffer()));
